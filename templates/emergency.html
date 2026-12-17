@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emergency Request | EMER AMBULANCE</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <h2>🚑 EMER AMBULANCE</h2>
+        <nav>
+            <a href="/">Home</a>
+            <a href="/emergency">Emergency Request</a>
+        </nav>
+    </header>
+
+    <main class="emergency-container">
+
+        {% if submitted %}
+
+        <div class="success-card">
+            <h1>✅ Request Submitted!</h1>
+            <p>Your emergency request has been saved successfully.</p>
+
+            <h2>Emergency ID: #{{ emergency_id }}</h2>
+
+            <p>Current status: Pending</p>
+            <p>A dispatcher must review and coordinate your request.</p>
+
+            <a href="/" class="btn">Back to Home</a>
+        </div>
+
+        {% else %}
+
+        <div class="form-card">
+
+            <h1>🚨 Emergency Registration</h1>
+
+            <p class="form-description">
+                Provide your information to submit an emergency request.
+            </p>
+
+            <form method="POST" action="/emergency">
+
+                <label>Patient Name *</label>
+                <input type="text" name="name" placeholder="Enter patient name" required>
+
+                <label>Phone Number *</label>
+                <input type="tel" name="phone" placeholder="10-digit mobile number" pattern="[0-9]{10}" maxlength="10"
+                    required>
+
+                <label>Patient Age *</label>
+                <input type="number" name="age" min="0" max="120" required>
+
+                <label>Emergency Location / Address *</label>
+                <textarea name="address" placeholder="Enter complete location" required></textarea>
+
+                <label>Emergency Type *</label>
+                <select name="emergency_type" required>
+                    <option value="">Select emergency type</option>
+                    <option value="Road Accident">Road Accident</option>
+                    <option value="Heart Related">Heart Related</option>
+                    <option value="Breathing Problem">Breathing Problem</option>
+                    <option value="Injury">Injury</option>
+                    <option value="Pregnancy Emergency">Pregnancy Emergency</option>
+                    <option value="Other">Other</option>
+                </select>
+
+                <label>Describe Symptoms / Situation *</label>
+                <textarea name="symptoms" placeholder="Describe the emergency situation" required></textarea>
+
+                <button type="submit" class="submit-btn">
+                    Submit Emergency Request
+                </button>
+
+            </form>
+
+            <p class="notice">
+                This prototype does not replace emergency services.
+                For immediate medical emergencies in India, call 112.
+            </p>
+
+        </div>
+
+        {% endif %}
+
+    </main>
+    <label>Emergency Latitude</label>
+    <input type="number" step="any" name="latitude" placeholder="Latitude" required>
+
+    <label>Emergency Longitude</label>
+    <input type="number" step="any" name="longitude" placeholder="Longitude" required>
+    <footer>
+        <p>© 2026 EMER AMBULANCE | Emergency Management System</p>
+    </footer>
+
+</body>
+
+</html>

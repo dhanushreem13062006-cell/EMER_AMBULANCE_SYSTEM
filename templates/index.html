@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EMER AMBULANCE</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <h2>🚑 EMER AMBULANCE</h2>
+        <nav>
+            <a href="/">Home</a>
+            <a href="#services">Services</a>
+            <a href="#about">About</a>
+            <a href="/dispatcher">Dispatcher Dashboard</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Smart Emergency Ambulance Management System</h1>
+        <p>Fast Response. Smart Decisions. Saving Lives.</p>
+        <a href="#services" class="btn">Explore System</a>
+        <a href="/emergency" class="btn">
+            🚨 Request Emergency Ambulance
+        </a>
+    </section>
+
+    <section id="services" class="services">
+        <h2>Our Smart Emergency Services</h2>
+
+        <div class="cards">
+            <div class="card">
+                <h3>🚨 Emergency Request</h3>
+                <p>Submit emergency requests quickly.</p>
+            </div>
+
+            <div class="card">
+                <h3>🚑 Ambulance Tracking</h3>
+                <p>Monitor ambulance locations.</p>
+            </div>
+
+            <div class="card">
+                <h3>🤖 AI Priority Prediction</h3>
+                <p>Analyze emergency severity using AI.</p>
+            </div>
+
+            <div class="card">
+                <h3>🏥 Hospital Allocation</h3>
+                <p>Identify suitable nearby hospitals.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <h2>About EMER AMBULANCE</h2>
+        <p>
+            EMER AMBULANCE is a smart emergency management platform
+            designed to improve ambulance coordination, emergency
+            response and hospital allocation using intelligent software.
+        </p>
+    </section>
+
+    <footer>
+        <p>© 2026 EMER AMBULANCE | Smart Emergency Management</p>
+    </footer>
+
+</body>
+
+</html>

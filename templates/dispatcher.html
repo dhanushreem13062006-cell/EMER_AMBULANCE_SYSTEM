@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dispatcher | EMER AMBULANCE</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <h2>🚑 EMER AMBULANCE</h2>
+
+        <nav>
+            <a href="/">Home</a>
+            <a href="/emergency">Patient Request</a>
+            <a href="/ambulances">Ambulance Management</a>
+        </nav>
+    </header>
+
+    <main class="dispatcher-container">
+
+        <h1>Emergency Command Centre</h1>
+
+        <p>Monitor emergencies and allocate the nearest available ambulance.</p>
+
+        {% if emergencies %}
+
+        <div class="table-wrapper">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Patient</th>
+                        <th>Phone</th>
+                        <th>Emergency Details</th>
+                        <th>Priority</th>
+                        <th>Status</th>
+                        <th>Assigned Ambulance</th>
+                        <th>Review Priority</th>
+                        <th>Smart Allocation</th>
+                        <td>
+                            {% if e.latitude is not none and e.longitude is not none %}
+                            <a href="https://www.google.com/maps?q={{ e.latitude }},{{ e.longitude }}" target="_blank">
+                                View Location
+                            </a>
+                            <br>
+                            <small>
+                                {{ e.latitude }}, {{ e.longitude }}
+                            </small>
+                            {% else %}
+                            Location unavailable
+                            {% endif %}
+                        </td>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for e in emergencies %}
+
+                    <tr>
+                        <td>#{{ e.id }}</td>
+
+                        <td>{{ e.name }}</td>
+
+                        <td>{{ e.phone }}</td>
+
+                        <td>{{ e.symptoms }}</td>
+
+                        <td>{{ e.priority }}</td>
+
+                        <td>{{ e.status }}</td>
+
+                        <td>
+                            {% if e.vehicle_number %}
+                            <strong>{{ e.vehicle_number }}</strong>
+                            <br>
+                            <small>Driver: {{ e.driver_name }}</small>
+                            {% else %}
+                            Not Assigned
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            <form method="POST" action="/dispatcher/update/{{ e.id }}">
+
+                                <select name="priority" required>
+
+                                    <option value="Critical" {% if e.priority=='Critical' %}selected{% endif %}>
+                                        Critical
+                                    </option>
+
+                                    <option value="High" {% if e.priority=='High' %}selected{% endif %}>
+                                        High
+                                    </option>
+
+                                    <option value="Medium" {% if e.priority=='Medium' %}selected{% endif %}>
+                                        Medium
+                                    </option>
+
+                                    <option value="Low" {% if e.priority=='Low' %}selected{% endif %}>
+                                        Low
+                                    </option>
+
+                                </select>
+
+                                <button type="submit" class="review-btn">
+                                    Update
+                                </button>
+
+                            </form>
+                        </td>
+
+                        <td>
+
+                            {% if e.vehicle_number %}
+
+                            <strong>🚑 Allocated</strong>
+
+                            {% else %}
+
+                            <form method="POST" action="/dispatcher/allocate/{{ e.id }}">
+
+                                <button type="submit" class="review-btn">
+                                    Find Nearest Ambulance
+                                </button>
+
+                            </form>
+
+                            {% endif %}
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+            </table>
+
+        </div>
+
+        {% else %}
+
+        <div class="empty-state">
+            <h2>No Emergency Requests</h2>
+            <p>New patient requests will appear here.</p>
+        </div>
+
+        {% endif %}
+
+    </main>
+
+    <footer>
+        <p>EMER AMBULANCE | Emergency Command Centre</p>
+    </footer>
+
+</body>
+
+</html>
